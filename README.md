@@ -212,6 +212,40 @@ This includes all core dependencies as well as the `jwst` package for accessing 
 jupyter notebook
 ```
 
+### Tested Environment
+
+The spectral quality control workflow was developed and tested
+using Python 3.12.5 on macOS with the following package versions.
+
+#### Core Environment
+
+| Package | Version |
+|---|---|
+| Python | 3.12.5 |
+| NumPy | 2.2.5 |
+| Pandas | 2.2.3 |
+| Matplotlib | 3.10.3 |
+| Astropy | 7.2.0 |
+| SciPy | 1.16.3 |
+| IPython | 9.9.0 |
+| Jupyter Notebook | 7.5.2 |
+| JupyterLab | 4.5.2 |
+
+#### Additional Research Environment
+
+| Package | Version |
+|---|---|
+| JWST | 3.0.0 |
+| GWCS | 1.0.3 |
+
+The additional research packages are not required to run
+the standalone spectral QC tool.
+
+These versions document the local development and testing
+environment for reproducibility. Dependencies are not strictly
+pinned to allow installation flexibility. Compatibility with
+other Python and package versions has not been formally validated.
+
 ## Using the Spectral QC Tool
 
 1. Download JWST/MIRI MRS Stage 3 X1D FITS files from MAST.
