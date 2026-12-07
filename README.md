@@ -7,6 +7,12 @@ Instrument (MIRI) Medium Resolution Spectrometer (MRS) data.
 Developed as an undergraduate independent research project
 at the University of Arizona, Fall 2026.
 
+![Example spectral quality control output](examples/qc_spectrum.png)
+
+*Example spectral QC output for the IRS 3 Channel 1 Long
+spectrum, showing candidate features prioritized for manual
+review.*
+
 ## Project Overview
 
 Large astronomical datasets present challenges for efficient
@@ -32,28 +38,13 @@ Users interested in applying the tool can begin with
 [spectral_qc.ipynb](spectral_qc.ipynb), while those interested in
 the underlying research can explore the [research directory](research/).
 
-## Quick Start
+For the IRS 3 dataset, operating directly on X1D products
+reduced the required input data volume by approximately 98.9%
+compared with the locally downloaded multi-stage dataset.
 
-For users interested in applying the spectral QC tool without
-reproducing the full research investigation:
-
-```bash
-git clone https://github.com/andersonava2626/jwst-miri-spectral-quality-control.git
-cd jwst-miri-spectral-quality-control
-pip install -r requirements.txt
-jupyter notebook
-```
-
-1. Download JWST/MIRI MRS Stage 3 X1D FITS products from MAST.
-2. Open [spectral_qc.ipynb](spectral_qc.ipynb).
-3. Configure the input path, output directory, and detection parameters.
-4. Run the notebook from top to bottom.
-5. Review the generated visualizations and CSV reports.
-
-The tool does not require installation of the full JWST
-calibration pipeline.
-
-For additional setup information, see [Installation](#installation).
+This reduction demonstrates the practical storage advantage
+of X1D-based screening rather than an improvement in
+scientific detection performance.
 
 ## Project Objectives
 
@@ -85,7 +76,7 @@ The observations used in this project were obtained as part of the Mid-Infrared 
 
 The dataset was selected based on the following publication:
 
-> Peißker, F., et al. (2026). *Dust production in the harsh environment of Sgr A*: MIRI/JWST observation of the O-rich asymptotic giant branch star IRS 3.* Astronomy & Astrophysics, 712, A79.
+> Peißker, F., et al. (2026). *Dust production in the harsh environment of Sgr A\*: MIRI/JWST observation of the O-rich asymptotic giant branch star IRS 3.* Astronomy & Astrophysics, 712, A79.
 >
 > [https://doi.org/10.1051/0004-6361/202660243](https://doi.org/10.1051/0004-6361/202660243)
 
@@ -133,16 +124,16 @@ The finalized uncertainty-aware workflow was evaluated using
 | Invalid measurement uncertainties | 12 |
 | Total samples requiring review | 804 |
 
+The 804 samples requiring review consist of 792 statistically
+flagged wavelength samples and 12 additional samples with
+invalid measurement uncertainties.
+
 The standalone implementation reproduced the aggregate
 results obtained during methodology development.
 
 Processing all 12 spectra generated 38 CSV reports. All 
 spectra were processed successfully, with no file-level 
 processing failures.
-
-Using X1D products for initial screening also reduced the
-required input data volume by approximately 98.9% compared
-with the locally downloaded multi-stage dataset.
 
 ## Example Outputs
 
@@ -165,6 +156,12 @@ number of candidate features requiring manual review from 350 to
 217, representing an approximately 38% reduction in the number
 of candidate features identified.
 
+This reduction reflects more restrictive detection criteria
+rather than a demonstrated improvement in detection accuracy.
+Without independently classified spectral features, it is not 
+possible to determine whether the excluded candidates represent 
+false positives or genuine spectral anomalies.
+
 ![Methodology Comparison](examples/methodology_comparison.png)
 
 ### Example Reports
@@ -175,42 +172,6 @@ The workflow automatically generates structured CSV reports to support efficient
 - [Candidate Feature Report](examples/candidate_features.csv) — Detailed candidate features identified in the Channel 1 Long spectrum.
 
 Flagged features represent candidates for further investigation rather than confirmed instrumental artifacts.
-
-## Repository Structure
-
-### User-Facing Tool
-
-| File | Description |
-|---|---|
-| [spectral_qc.ipynb](spectral_qc.ipynb) | Streamlined, customizable notebook for applying the spectral QC workflow. |
-| [spectral_qc.py](spectral_qc.py) | Reusable Python module containing the spectral QC functions. |
-| [test_spectral_qc.py](test_spectral_qc.py) | Automated tests using synthetic spectra and edge cases. |
-| [requirements.txt](requirements.txt) | Core dependencies required to run the spectral QC tool. |
-
-### Research and Development
-
-| File | Description |
-|---|---|
-| [01_irs3_data_exploration.ipynb](research/01_irs3_data_exploration.ipynb) | Initial data exploration and investigation of JWST/MIRI spectral products. |
-| [02_miri_qc_pipeline.ipynb](research/02_miri_qc_pipeline.ipynb) | Development, testing, and refinement of the spectral QC methodology. |
-| [03_spectral_qc.ipynb](research/03_spectral_qc.ipynb) | Original standalone implementation of the finalized spectral QC methodology. |
-| [requirements-research.txt](requirements-research.txt) | Additional dependencies required to reproduce the research investigation. |
-
-### Supporting Resources
-
-| Directory or File | Description |
-|---|---|
-| [examples/](examples/) | Example visualizations and CSV reports generated using IRS 3 observations. |
-| [LICENSE](LICENSE) | Project licensing information. |
-
-The research notebooks document the original investigation and
-development process, including the mathematical foundations,
-pipeline-stage analysis, and methodology refinements.
-
-The maintained user-facing implementation is provided through
-`spectral_qc.py` and `spectral_qc.ipynb`. Research Notebook 03
-preserves the original standalone implementation for reference
-and reproducibility.
 
 ## Installation
 
@@ -362,6 +323,46 @@ the full JWST calibration pipeline.
 See [test_spectral_qc.py](test_spectral_qc.py) for the test
 implementation.
 
+## Repository Structure
+
+### User-Facing Tool
+
+| File | Description |
+|---|---|
+| [spectral_qc.ipynb](spectral_qc.ipynb) | Streamlined, customizable notebook for applying the spectral QC workflow. |
+| [spectral_qc.py](spectral_qc.py) | Reusable Python module containing the spectral QC functions. |
+| [test_spectral_qc.py](test_spectral_qc.py) | Automated tests using synthetic spectra and edge cases. |
+| [requirements.txt](requirements.txt) | Core dependencies required to run the spectral QC tool. |
+
+### Research and Development
+
+| File | Description |
+|---|---|
+| [01_irs3_data_exploration.ipynb](research/01_irs3_data_exploration.ipynb) | Initial data exploration and investigation of JWST/MIRI spectral products. |
+| [02_miri_qc_pipeline.ipynb](research/02_miri_qc_pipeline.ipynb) | Development, testing, and refinement of the spectral QC methodology. |
+| [03_spectral_qc.ipynb](research/03_spectral_qc.ipynb) | Archived research implementation of the finalized spectral QC methodology. |
+| [requirements-research.txt](requirements-research.txt) | Additional dependencies required to reproduce the research investigation. |
+
+### Supporting Resources
+
+| Directory or File | Description |
+|---|---|
+| [examples/](examples/) | Example visualizations and CSV reports generated using IRS 3 observations. |
+| [LICENSE](LICENSE) | Project licensing information. |
+
+The research notebooks document the original investigation and
+development process, including the mathematical foundations,
+pipeline-stage analysis, and methodology refinements.
+
+The maintained user-facing implementation is provided through
+`spectral_qc.py` and `spectral_qc.ipynb`. Research Notebook 03
+preserves the original standalone implementation for reference
+and reproducibility.
+
+Research Notebook 03 is preserved as a historical snapshot of the 
+original standalone implementation at the end of methodology development.
+It is not intended to be maintained alongside the reusable Python module.
+
 ## Limitations
 
 This workflow is intended for initial spectral quality
@@ -375,8 +376,15 @@ control screening rather than definitive artifact classification.
 - Existing JWST data quality flags are retained for reference.
 - The workflow complements rather than replaces the official
   JWST calibration pipeline.
-- Further validation across additional targets and observing
-  conditions is necessary.
+- The methodology was developed and evaluated using the same
+  IRS 3 observational dataset. Independent validation across
+  additional targets and observing conditions is necessary.
+- Detection parameters were selected during exploratory
+  methodology development and have not been independently
+  optimized using injection-recovery experiments.
+- Scientific detection sensitivity and false-positive rates
+  have not yet been quantified against independently
+  characterized spectral features.
 - Spectra containing non-finite wavelength or flux values are
   excluded from analysis and recorded in the failed-file report.
 - Samples with invalid measurement uncertainties are identified
@@ -412,6 +420,10 @@ The current implementation does not explicitly distinguish residual fringing fro
   spectra, varying noise levels, and realistic spectral structures.
 - Evaluate detection sensitivity and false-positive rates using
   independently characterized spectral features and artifacts.
+- Conduct injection-recovery experiments using synthetic spikes,
+  dips, and line-like features injected into real spectra to
+  quantify detection sensitivity, evaluate false-positive rates,
+  and assess the choice of detection parameters.
 
 ## Acknowledgments
 
