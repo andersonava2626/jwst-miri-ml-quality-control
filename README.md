@@ -1,5 +1,7 @@
 # JWST/MIRI Spectral Quality Control
 
+[![Spectral QC Tests](https://github.com/andersonava2626/jwst-miri-spectral-quality-control/actions/workflows/tests.yml/badge.svg)](https://github.com/andersonava2626/jwst-miri-spectral-quality-control/actions/workflows/tests.yml)
+
 A lightweight, interpretable, and customizable quality control
 workflow for James Webb Space Telescope (JWST) Mid-Infrared
 Instrument (MIRI) Medium Resolution Spectrometer (MRS) data.
