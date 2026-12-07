@@ -92,6 +92,35 @@ Using X1D products for initial screening also reduced the
 required input data volume by approximately 98.9% compared
 with the locally downloaded multi-stage dataset.
 
+## Example Outputs
+
+### Spectral Quality Control
+
+The finalized QC workflow identifies unusual spectral features and assigns review priorities based on agreement between the three statistical detectors. The following example demonstrates the workflow applied to the IRS 3 Channel 1 Long spectrum.
+
+![Spectral Quality Control](examples/qc_spectrum.png)
+
+### Spectral Residual Analysis
+
+Residuals relative to the local median baseline highlight unusual spectral deviations and support the identification of candidate features for manual review.
+
+![Spectral Residual Analysis](examples/qc_residuals.png)
+
+### Methodology Development
+
+Progressive refinements to the detection methodology reduced the number of candidate features requiring manual review from 350 to 217, representing an approximately 38% reduction in review workload.
+
+![Methodology Comparison](examples/methodology_comparison.png)
+
+### Example Reports
+
+The workflow automatically generates structured CSV reports to support efficient spectral quality control and manual investigation.
+
+- [Overall QC Summary](examples/qc_summary.csv) — Aggregate results across all 12 spectra.
+- [Candidate Feature Report](examples/candidate_features.csv) — Detailed candidate features identified in the Channel 1 Long spectrum.
+
+Flagged features represent candidates for further investigation rather than confirmed instrumental artifacts.
+
 ## Repository Structure
 
 | File | Description |
