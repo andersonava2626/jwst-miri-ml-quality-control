@@ -99,8 +99,9 @@ The finalized uncertainty-aware workflow was evaluated using
 The standalone implementation reproduced the aggregate
 results obtained during methodology development.
 
-Processing all 12 spectra generated 37 CSV reports with a
-combined size of approximately 1.83 MB.
+Processing all 12 spectra generated 38 CSV reports. All 
+spectra were processed successfully, with no file-level 
+processing failures.
 
 Using X1D products for initial screening also reduced the
 required input data volume by approximately 98.9% compared
@@ -191,6 +192,12 @@ jupyter notebook
 5. Run the notebook from top to bottom.
 6. Inspect the generated visualizations and CSV reports.
 
+The workflow includes per-file error handling to prevent individual 
+processing failures from interrupting an entire batch. Unsuccessful 
+files are recorded in `failed_files.csv`, allowing users to investigate 
+processing errors while retaining results from successfully processed 
+spectra. This report is generated even when no failures occur.
+
 ### Customizable Parameters
 
 | Parameter | Default |
@@ -211,6 +218,7 @@ are provided within the standalone notebook.
 - Flagged sample reports
 - Candidate feature reports
 - Spectrum and residual visualizations
+- Failed-file report containing filenames, file paths, exception types, and error messages
 
 ## Limitations
 
@@ -227,6 +235,8 @@ control screening rather than definitive artifact classification.
   JWST calibration pipeline.
 - Further validation across additional targets and observing
   conditions is necessary.
+- Spectra containing non-finite wavelength or flux values are
+  excluded from analysis and recorded in the failed-file report.
 
 ### Sensitivity to Oscillatory Spectral Structure
 
