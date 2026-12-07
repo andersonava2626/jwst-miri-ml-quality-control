@@ -5,3 +5,4 @@ astropy
 scipy
 ipython
 jupyter
+jwst
