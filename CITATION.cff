@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the following metadata."
+title: "JWST/MIRI Spectral Quality Control"
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Ava
+    affiliation: "University of Arizona"
+version: 1.0.0
+repository-code: "https://github.com/andersonava2626/jwst-miri-spectral-quality-control"
+abstract: "An automated, uncertainty-aware quality control screening tool for JWST/MIRI MRS extracted spectra using global, regional, and rolling median absolute deviation methods to identify and prioritize candidate spectral features for manual investigation."
+keywords:
+  - astronomy
+  - JWST
+  - MIRI
+  - spectroscopy
+  - quality control
+  - anomaly detection
+  - median absolute deviation
