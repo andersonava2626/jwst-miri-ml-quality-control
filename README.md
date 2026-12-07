@@ -156,10 +156,30 @@ git clone https://github.com/andersonava2626/jwst-miri-spectral-quality-control.
 cd jwst-miri-spectral-quality-control
 ```
 
-Install the required dependencies:
+### Option 1: Standalone Spectral QC Tool (Recommended)
+
+For users who only want to run the finalized quality control workflow (`03_spectral_qc.ipynb`), install the lightweight core dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+The standalone tool operates directly on Stage 3 X1D FITS products and does not require installation of the JWST calibration pipeline.
+
+### Option 2: Full Research Environment
+
+For users who want to reproduce the data exploration and methodology development documented in Notebooks 01 and 02, install the research dependencies:
+
+```bash
+pip install -r requirements-research.txt
+```
+
+This includes all core dependencies as well as the `jwst` package for accessing JWST data models and investigating earlier calibration-stage products.
+
+### Launch Jupyter
+
+```bash
+jupyter notebook
 ```
 
 ## Using the Spectral QC Tool
