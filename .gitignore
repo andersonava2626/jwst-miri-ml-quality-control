@@ -5,6 +5,7 @@ data/
 
 # Generated QC results
 qc_results/
+qc_tool_results/
 
 # JWST reference files
 crds_cache/
