@@ -1,0 +1,13 @@
+File,Uncertainty Factor,Total Samples,Global Detections,Regional Detections,Rolling Detections,Flagged Samples,Percent Flagged,Candidate Features,High Priority Features,Invalid Uncertainties,Total Samples Requiring Review
+jw01266-o009_t002_miri_ch1-long_x1d.fits,5,1400,18,43,32,58,4.142857142857142,24,2,0,58
+jw01266-o009_t002_miri_ch1-medium_x1d.fits,5,1213,9,8,13,14,1.1541632316570487,6,3,0,14
+jw01266-o009_t002_miri_ch1-short_x1d.fits,5,1050,5,6,3,7,0.6666666666666667,2,1,0,7
+jw01266-o009_t002_miri_ch2-long_x1d.fits,5,1300,196,121,73,196,15.076923076923077,60,24,0,196
+jw01266-o009_t002_miri_ch2-medium_x1d.fits,5,1124,263,25,6,263,23.398576512455517,54,3,0,263
+jw01266-o009_t002_miri_ch2-short_x1d.fits,5,970,57,26,1,58,5.979381443298969,13,1,0,58
+jw01266-o009_t002_miri_ch3-long_x1d.fits,5,1028,6,10,10,10,0.9727626459143969,4,3,0,10
+jw01266-o009_t002_miri_ch3-medium_x1d.fits,5,892,22,20,18,25,2.8026905829596416,11,7,0,25
+jw01266-o009_t002_miri_ch3-short_x1d.fits,5,769,123,48,32,144,18.725617685305593,31,4,0,144
+jw01266-o009_t002_miri_ch4-long_x1d.fits,5,717,8,0,0,8,1.1157601115760112,6,0,12,20
+jw01266-o009_t002_miri_ch4-medium_x1d.fits,5,632,5,2,2,5,0.7911392405063291,4,1,0,5
+jw01266-o009_t002_miri_ch4-short_x1d.fits,5,542,4,4,4,4,0.7380073800738007,2,2,0,4
