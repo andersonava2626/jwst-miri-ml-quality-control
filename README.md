@@ -228,6 +228,14 @@ control screening rather than definitive artifact classification.
 - Further validation across additional targets and observing
   conditions is necessary.
 
+### Sensitivity to Oscillatory Spectral Structure
+
+Flagged samples are not distributed uniformly across the evaluated spectra. Channel 2 Medium, Channel 2 Long, and Channel 3 Short collectively account for 603 of the 792 flagged wavelength samples (approximately 76.1%).
+
+The workflow may be sensitive to oscillatory spectral structure, including potential residual instrumental fringing. Because the detection methodology measures deviations from a local median baseline, recurring oscillations may generate multiple candidate features requiring review.
+
+The current implementation does not explicitly distinguish residual fringing from isolated instrumental artifacts or genuine astrophysical features. Incorporating fringe-aware detection and evaluating performance across additional observations would be valuable directions for future development.
+
 ## Future Work
 
 - Validate the methodology across additional JWST/MIRI datasets.
@@ -236,6 +244,9 @@ control screening rather than definitive artifact classification.
   calibration stages.
 - Explore machine learning approaches for candidate feature
   classification when suitable training data are available.
+- Investigate fringe-aware baseline estimation and detection
+  methods to distinguish recurring oscillatory structure from
+  isolated spectral anomalies.
 
 ## Acknowledgments
 
