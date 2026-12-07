@@ -19,6 +19,42 @@ The final tool operates directly on Stage 3 extracted spectral
 products (X1D files), reducing the amount of data required for
 initial quality control screening.
 
+The repository is organized into two complementary components:
+
+- **User-facing spectral QC tool:** A streamlined Jupyter notebook
+  and reusable Python module for applying the finalized workflow
+  to JWST/MIRI MRS spectra.
+- **Research and development:** A collection of notebooks documenting
+  the original IRS 3 investigation, methodology development,
+  mathematical explanations, and validation process.
+
+Users interested in applying the tool can begin with
+[spectral_qc.ipynb](spectral_qc.ipynb), while those interested in
+the underlying research can explore the [research directory](research/).
+
+## Quick Start
+
+For users interested in applying the spectral QC tool without
+reproducing the full research investigation:
+
+```bash
+git clone https://github.com/andersonava2626/jwst-miri-spectral-quality-control.git
+cd jwst-miri-spectral-quality-control
+pip install -r requirements.txt
+jupyter notebook
+```
+
+1. Download JWST/MIRI MRS Stage 3 X1D FITS products from MAST.
+2. Open [spectral_qc.ipynb](spectral_qc.ipynb).
+3. Configure the input path, output directory, and detection parameters.
+4. Run the notebook from top to bottom.
+5. Review the generated visualizations and CSV reports.
+
+The tool does not require installation of the full JWST
+calibration pipeline.
+
+For additional setup information, see [Installation](#installation).
+
 ## Project Objectives
 
 - Understand JWST/MIRI spectral data and calibration products.
@@ -37,6 +73,7 @@ observations of IRS 3.
 - **Instrument:** Mid-Infrared Instrument (MIRI)
 - **Observing Mode:** Medium Resolution Spectrometer (MRS)
 - **Program ID:** 1266
+- **Observation ID:** 009
 - **Target:** IRS 3
 - **Data Source:** Mikulski Archive for Space Telescopes (MAST)
 
@@ -123,7 +160,10 @@ Residuals relative to the local median baseline highlight unusual spectral devia
 
 ### Methodology Development
 
-Progressive refinements to the detection methodology reduced the number of candidate features requiring manual review from 350 to 217, representing an approximately 38% reduction in review workload.
+Progressive refinements to the detection methodology reduced the
+number of candidate features requiring manual review from 350 to
+217, representing an approximately 38% reduction in the number
+of candidate features identified.
 
 ![Methodology Comparison](examples/methodology_comparison.png)
 
@@ -138,15 +178,39 @@ Flagged features represent candidates for further investigation rather than conf
 
 ## Repository Structure
 
+### User-Facing Tool
+
 | File | Description |
 |---|---|
-| [01_irs3_data_exploration.ipynb](01_irs3_data_exploration.ipynb) | Initial data exploration and investigation of JWST/MIRI spectral products. |
-| [02_miri_qc_pipeline.ipynb](02_miri_qc_pipeline.ipynb) | Development, testing, and refinement of the spectral QC methodology. |
-| [03_spectral_qc.ipynb](03_spectral_qc.ipynb) | Final standalone, customizable spectral QC tool. |
+| [spectral_qc.ipynb](spectral_qc.ipynb) | Streamlined, customizable notebook for applying the spectral QC workflow. |
+| [spectral_qc.py](spectral_qc.py) | Reusable Python module containing the spectral QC functions. |
+| [test_spectral_qc.py](test_spectral_qc.py) | Automated tests using synthetic spectra and edge cases. |
+| [requirements.txt](requirements.txt) | Core dependencies required to run the spectral QC tool. |
 
-Notebooks 01 and 02 document the research and development
-process. Notebook 03 provides the finalized workflow for
-application to additional spectra.
+### Research and Development
+
+| File | Description |
+|---|---|
+| [01_irs3_data_exploration.ipynb](research/01_irs3_data_exploration.ipynb) | Initial data exploration and investigation of JWST/MIRI spectral products. |
+| [02_miri_qc_pipeline.ipynb](research/02_miri_qc_pipeline.ipynb) | Development, testing, and refinement of the spectral QC methodology. |
+| [03_spectral_qc.ipynb](research/03_spectral_qc.ipynb) | Original standalone implementation of the finalized spectral QC methodology. |
+| [requirements-research.txt](requirements-research.txt) | Additional dependencies required to reproduce the research investigation. |
+
+### Supporting Resources
+
+| Directory or File | Description |
+|---|---|
+| [examples/](examples/) | Example visualizations and CSV reports generated using IRS 3 observations. |
+| [LICENSE](LICENSE) | Project licensing information. |
+
+The research notebooks document the original investigation and
+development process, including the mathematical foundations,
+pipeline-stage analysis, and methodology refinements.
+
+The maintained user-facing implementation is provided through
+`spectral_qc.py` and `spectral_qc.ipynb`. Research Notebook 03
+preserves the original standalone implementation for reference
+and reproducibility.
 
 ## Installation
 
@@ -159,7 +223,9 @@ cd jwst-miri-spectral-quality-control
 
 ### Option 1: Standalone Spectral QC Tool (Recommended)
 
-For users who only want to run the finalized quality control workflow (`03_spectral_qc.ipynb`), install the lightweight core dependencies:
+For users who only want to run the finalized quality control
+workflow (`spectral_qc.ipynb`) or import functions from
+`spectral_qc.py`, install the lightweight core dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -169,7 +235,9 @@ The standalone tool operates directly on Stage 3 X1D FITS products and does not 
 
 ### Option 2: Full Research Environment
 
-For users who want to reproduce the data exploration and methodology development documented in Notebooks 01 and 02, install the research dependencies:
+For users who want to reproduce the original data exploration,
+methodology development, and research implementation documented
+in the `research/` directory, install the research dependencies:
 
 ```bash
 pip install -r requirements-research.txt
@@ -186,11 +254,12 @@ jupyter notebook
 ## Using the Spectral QC Tool
 
 1. Download JWST/MIRI MRS Stage 3 X1D FITS files from MAST.
-2. Open `03_spectral_qc.ipynb`.
+2. Open [spectral_qc.ipynb](spectral_qc.ipynb).
 3. Specify the input path and output directory.
 4. Adjust detection parameters if desired.
 5. Run the notebook from top to bottom.
-6. Inspect the generated visualizations and CSV reports.
+6. Select a successfully processed spectrum for visualization.
+7. Inspect the generated visualizations and CSV reports.
 
 The workflow includes per-file error handling to prevent individual 
 processing failures from interrupting an entire batch. Unsuccessful 
@@ -220,6 +289,79 @@ are provided within the standalone notebook.
 - Spectrum and residual visualizations
 - Failed-file report containing filenames, file paths, exception types, and error messages
 
+## Using the Python Module
+
+The spectral QC functions are available as a reusable Python
+module, allowing users to incorporate the workflow into their
+own scripts, notebooks, or data analysis workflows without
+running the interactive notebook.
+
+For example, from the repository root:
+
+```python
+from spectral_qc import run_spectral_qc
+
+summary, report, flagged_report, feature_report = run_spectral_qc(
+    "path/to/spectrum_x1d.fits",
+    baseline_window=21,
+    rolling_window=101,
+    n_regions=6,
+    threshold_factor=5,
+    uncertainty_factor=5
+)
+```
+
+The function returns four structured outputs:
+
+| Output | Description |
+|---|---|
+| `summary` | Dictionary containing aggregate spectral QC metrics. |
+| `report` | DataFrame containing sample-level results for the full spectrum. |
+| `flagged_report` | DataFrame containing samples requiring further review. |
+| `feature_report` | DataFrame containing grouped candidate spectral features. |
+
+The module also provides functions for FITS file discovery,
+residual calculation, statistical detection, feature grouping,
+and visualization.
+
+See [spectral_qc.py](spectral_qc.py) for the full implementation.
+
+## Automated Testing
+
+The spectral QC module is accompanied by six automated tests
+using synthetically generated FITS spectra with controlled
+spectral features and data quality edge cases.
+
+| Test | Purpose |
+|---|---|
+| Flat spectrum | Verify that a constant spectrum produces no false detections under controlled conditions. |
+| Injected positive spike | Verify detection of an isolated positive spectral deviation. |
+| Injected negative dip | Verify detection of an isolated negative spectral deviation. |
+| Consecutive anomalous samples | Verify that adjacent flagged samples are grouped into a single candidate feature. |
+| Invalid measurement uncertainties | Verify that invalid uncertainties are identified for review and excluded from statistical detections at those samples. |
+| Non-finite flux values | Verify that invalid flux values are rejected appropriately. |
+
+Run the tests from the repository root:
+
+```bash
+python3 -m unittest -v test_spectral_qc
+```
+
+All six automated tests passed during development and following
+repository reorganization.
+
+These tests verify expected computational behavior under
+controlled conditions. They do not establish scientific
+classification accuracy or replace validation using additional
+observational datasets.
+
+The tests generate temporary synthetic FITS files and do not
+require downloading the original IRS 3 dataset or installing
+the full JWST calibration pipeline.
+
+See [test_spectral_qc.py](test_spectral_qc.py) for the test
+implementation.
+
 ## Limitations
 
 This workflow is intended for initial spectral quality
@@ -237,6 +379,15 @@ control screening rather than definitive artifact classification.
   conditions is necessary.
 - Spectra containing non-finite wavelength or flux values are
   excluded from analysis and recorded in the failed-file report.
+- Samples with invalid measurement uncertainties are identified
+  for review but cannot trigger statistical detections. Their
+  flux values may still influence baseline and residual
+  variability estimates.
+- Input files with identical filenames in different directories
+  may produce conflicting output filenames.
+- A fresh output directory is recommended for each analysis
+  to prevent previously generated reports from being confused
+  with current results.
 
 ### Sensitivity to Oscillatory Spectral Structure
 
@@ -257,6 +408,10 @@ The current implementation does not explicitly distinguish residual fringing fro
 - Investigate fringe-aware baseline estimation and detection
   methods to distinguish recurring oscillatory structure from
   isolated spectral anomalies.
+- Expand automated testing to include more complex synthetic
+  spectra, varying noise levels, and realistic spectral structures.
+- Evaluate detection sensitivity and false-positive rates using
+  independently characterized spectral features and artifacts.
 
 ## Acknowledgments
 
