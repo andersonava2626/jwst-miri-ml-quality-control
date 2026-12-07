@@ -42,6 +42,20 @@ observations of IRS 3.
 
 The original FITS files are not included in this repository.
 
+### Original Research and Dataset Reference
+
+The observations used in this project were obtained as part of the Mid-Infrared Characterisation of Nearby Iconic Galaxy Centres (MICONIC) program (JWST Program 1266).
+
+The dataset was selected based on the following publication:
+
+> Peißker, F., et al. (2026). *Dust production in the harsh environment of Sgr A*: MIRI/JWST observation of the O-rich asymptotic giant branch star IRS 3.* Astronomy & Astrophysics, 712, A79.
+>
+> [https://doi.org/10.1051/0004-6361/202660243](https://doi.org/10.1051/0004-6361/202660243)
+
+The original study discusses instrumental saturation, spectral artifacts, and additional data reduction procedures, making these observations particularly relevant for investigating automated spectral quality control methods.
+
+This independent study uses publicly available JWST data to develop and evaluate a complementary quality control workflow rather than reproduce the scientific analysis presented in the original publication.
+
 ## Methodology
 
 The final workflow uses three complementary statistical
