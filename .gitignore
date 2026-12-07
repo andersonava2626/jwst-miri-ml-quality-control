@@ -1,2 +1,25 @@
+# Astronomical data
 data/
+*.fits
+*.fits.gz
+
+# Generated QC results
+qc_results/
+
+# JWST reference files
+crds_cache/
+
+# Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+.env
+
+# macOS system files
+.DS_Store
